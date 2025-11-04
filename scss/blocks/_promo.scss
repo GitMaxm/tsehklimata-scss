@@ -1,0 +1,164 @@
+// _promo.scss
+.promo {
+    position: relative;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--green-main) 0%, var(--blue-worker) 100%);
+    overflow: hidden;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("../img/banner.jpg") center/cover no-repeat;
+        z-index: 1;
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, rgba(26, 71, 42, 0.8) 0%, rgba(0, 160, 227, 0.7) 100%);
+        z-index: 2;
+    }
+
+    &__container {
+        position: relative;
+        z-index: 3;
+        min-height: 100vh;
+        @include flex-center(column, center);
+        padding: 120px var(--container-padding) 80px;
+    }
+
+    &__content {
+        text-align: center;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    &__title {
+        @include font-size(80);
+        color: var(--white);
+        font-family: var(--third-family);
+        font-weight: 700;
+        line-height: 1.1;
+        margin-bottom: 30px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+
+        span {
+            display: block;
+            &:first-child {
+                color: var(--green-main);
+            }
+        }
+    }
+
+    &__subtitle {
+        @include font-size(32);
+        color: var(--white);
+        font-weight: 500;
+        line-height: 1.3;
+        margin-bottom: 50px;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn {
+        padding: 20px 45px;
+        @include font-size(18);
+        font-weight: 700;
+    }
+
+    &__scroll {
+        position: absolute;
+        bottom: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 3;
+
+        &-btn {
+            @include flex-center(column);
+            color: var(--white);
+            @include font-size(16);
+            font-weight: 500;
+            transition: all 0.3s ease;
+
+            &:hover {
+                color: var(--green-main);
+                transform: translateY(5px);
+            }
+
+            &::after {
+                content: "";
+                width: 2px;
+                height: 40px;
+                background: var(--white);
+                margin-top: 10px;
+                animation: scrollBounce 2s infinite;
+            }
+        }
+    }
+}
+
+@keyframes scrollBounce {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(10px);
+    }
+}
+
+// Адаптив
+@media (max-width: 1024px) {
+    .promo {
+        &__title {
+            @include font-size(60);
+        }
+
+        &__subtitle {
+            @include font-size(28);
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .promo {
+        min-height: 80vh;
+
+        &__container {
+            padding: 100px var(--container-padding) 60px;
+        }
+
+        &__title {
+            @include font-size(48);
+            margin-bottom: 20px;
+        }
+
+        &__subtitle {
+            @include font-size(24);
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .promo {
+        &__title {
+            @include font-size(36);
+        }
+
+        &__subtitle {
+            @include font-size(20);
+        }
+    }
+}
